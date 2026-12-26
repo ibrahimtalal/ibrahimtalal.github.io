@@ -9,209 +9,328 @@
 <meta property="og:title" content="Dawahik | Ibrahim Al-Dawahik">
 <meta property="og:description" content="I turn ideas into real, working websites.">
 <meta property="og:url" content="https://ibrahimtalal.github.io/">
-<meta property="og:image" content="https://ibrahimtalal.github.io/og-two-sides.jpg">
+<meta property="og:image" content="https://ibrahimtalal.github.io/og-red-dot.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Caveat:wght@700&family=Aref+Ruqaa:wght@700&display=swap">
 <script>
-(function(){var r=document.documentElement,l,t;try{l=localStorage.getItem("ts-lang");t=localStorage.getItem("ts-theme")}catch(e){}
-l=l||(/^ar/i.test(navigator.language||"")?"ar":"en");r.lang=l;r.dir=l==="ar"?"rtl":"ltr";r.dataset.theme=t||r.dataset.theme||"dark"})();
+(function(){var r=document.documentElement,l=null,t=null;try{l=localStorage.getItem("rd-lang");t=localStorage.getItem("rd-theme")}catch(e){}
+if(!l)l=/^ar/i.test(navigator.language||"")?"ar":"en";r.lang=l;r.dir=l==="ar"?"rtl":"ltr";
+if(t)r.dataset.theme=t;else if(!r.dataset.theme)r.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+if(matchMedia("(prefers-reduced-motion: reduce)").matches)r.classList.add("still")})();
 </script>
 <style>
-/* night: lamps on in a dark room. day: the same room, bright. --w is the wall, set per scene */
-:root{color-scheme:light;--ink:#0d1216;--on:#fff;--btn:#0d1216;--w:#8fd0cd}
-:root[data-theme=dark]{color-scheme:dark;--ink:#fdf4ea;--on:#0d1216;--btn:#fdf4ea;--w:#143f49}
+/* Ground order: paper, periwinkle, ink, marker, periwinkle, inverse, marker */
+:root{color-scheme:light;--paper:#fff;--ink:#14182b;--grid:#dfe7f5;--soft:#3b4160;--inv:#14182b;--inv-ink:#fff;--inv-soft:#c3c9e0;
+--red:#e5383b;--marker:#ffe45c;--peri:#8fa8ff;--K:#14182b;--rev:80;--buf:35}
+:root[data-theme=dark]{color-scheme:dark;--paper:#11152b;--ink:#f3f1ea;--grid:#1e2443;--soft:#b9bfd6;--inv:#f3f1ea;--inv-ink:#14182b;--inv-soft:#3b4160}
 *{box-sizing:border-box;min-width:0}
-html{background:var(--w)}
-body{margin:0;color:var(--ink);font:400 17px/1.65 Alexandria,"Segoe UI",Tahoma,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;touch-action:pan-y}
-h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}a{color:inherit}img{display:block;width:100%;height:auto}
-h1,h2,h3{font-weight:300;line-height:1.08;letter-spacing:-.035em;text-wrap:balance}
-[lang=ar] :is(h1,h2,h3){letter-spacing:0;line-height:1.3}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}img{display:block;width:100%;height:auto}
+h1,h2,h3,.big{font-family:Archivo,"IBM Plex Sans Arabic",sans-serif;font-weight:900;line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
+[lang=ar] :is(h1,h2,h3){letter-spacing:0;line-height:1.25;font-weight:700}
 [lang=en] [data-l=ar],[lang=ar] [data-l=en]{display:none!important}
-:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.hand{font-family:Caveat,cursive;font-weight:700;font-size:34px;line-height:1;color:var(--red)}
+[lang=ar] .hand{font-family:"Aref Ruqaa",serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-#cv{position:fixed;inset:0;width:100%;height:100lvh;z-index:-1;cursor:grab}
-.drag #cv{cursor:grabbing}
-.sc{position:relative;height:calc(var(--h)*1lvh)}
-.st{overflow:clip;position:sticky;top:0;height:100svh;max-width:1360px;margin:0 auto;padding:96px 40px 40px;pointer-events:none}
-.st a,.st button{pointer-events:auto}
-.side{position:absolute;inset-block:56px 0;inset-inline-start:40px;width:min(42%,560px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
-.side h3{font-size:clamp(32px,3.7vw,54px);margin:4px 0 14px}
-.kind{font-weight:600}
-.tags{display:flex;flex-wrap:wrap;gap:4px 18px;margin:14px 0 20px;font-weight:600;font-size:15px}
-.shot{width:min(100%,62svh);will-change:transform;border-radius:10px;overflow:hidden;margin-bottom:20px;box-shadow:0 24px 60px #0006;aspect-ratio:2/1}
-.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:99px;background:var(--btn);color:var(--on);font-weight:600;text-decoration:none;transition:scale .2s}
-.btn:hover{scale:1.05}
-/* the two readings, one word each */
-.say{position:absolute;inset-inline:40px;bottom:5svh;font-size:clamp(54px,11.5vw,184px);font-weight:300;line-height:1.05;letter-spacing:-.055em;opacity:0;white-space:nowrap}
-[lang=ar] .say{letter-spacing:0;line-height:1.4;bottom:4svh}
-.say.b{text-align:end}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;background:var(--b,#fff);color:var(--c,#14182b);border:2px solid var(--K);font-weight:600;text-decoration:none;box-shadow:4px 4px 0 var(--sh,var(--K));transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--sh,var(--K))}
+/* scenes: each one is pinned, the next opens on top of it through the dot */
+.sc{position:relative;height:calc(100lvh + (var(--r,var(--rev)) + var(--len) + var(--rev) + var(--buf))*1lvh)}
+.sc~.sc{margin-top:calc(-100lvh - (var(--rev) + var(--buf))*1lvh)}
+.sc:last-of-type{height:calc(100lvh + (var(--rev) + var(--len))*1lvh)}
+.stage{position:sticky;top:0;height:100lvh;overflow:hidden;background:var(--g,var(--paper));color:var(--t,var(--ink))}
+.sc~.sc .stage{clip-path:circle(0)}
+.in{position:relative;height:100svh;max-width:1240px;margin:0 auto;padding:88px 32px 36px}
+.grid{background-image:linear-gradient(var(--grid) 1.5px,transparent 1.5px),linear-gradient(90deg,var(--grid) 1.5px,transparent 1.5px);background-size:38px 38px}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center}
+.txt h3{font-size:clamp(34px,4.6vw,60px);margin:6px 0 16px}
+.txt p{max-width:46ch}.kind{font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px 18px;margin:16px 0 22px;font-weight:600;font-size:15px}
+.art{position:relative;height:100%;min-height:0}
+.shot{position:absolute;background:#fff;border:3px solid var(--K);box-shadow:9px 9px 0 var(--sh2,var(--K))}
+.shot::before{content:"";display:block;height:20px;border-bottom:3px solid var(--K);background:radial-gradient(circle at 12px 50%,var(--K) 3.5px,transparent 4px),radial-gradient(circle at 26px 50%,var(--K) 3.5px,transparent 4px),#fff}
+.lay{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.a{display:block;position:absolute;pointer-events:none}
 @media(max-width:820px){
- body{font-size:15.5px;line-height:1.55}
- .st{padding:76px 22px 24px}
- .side{inset-inline:22px;width:auto;inset-block:56px 24px;justify-content:flex-end}
- .side h3{font-size:30px;margin:0 0 8px}.tags{margin:8px 0 12px;font-size:14px}
- .shot{width:calc(100% + 24px);margin:0 -12px 14px;aspect-ratio:auto;height:min(calc(50vw - 10px),27svh)}.shot img{height:100%;object-fit:cover;object-position:50% 0}
- .say{inset-inline:22px;font-size:min(12.8vw,96px);bottom:9svh}[lang=ar] .say{font-size:min(15.5vw,96px)}
+ body{font-size:15.5px;line-height:1.5}
+ .in{padding:74px 20px 22px}
+ .two{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:16px}
+ .txt{order:2}.txt h3{font-size:32px;margin:2px 0 8px}.tags{margin:10px 0 14px;font-size:14px}
+ .shot{box-shadow:6px 6px 0 var(--sh2,var(--K))}
 }
-@media(max-width:820px) and (max-height:700px){.side p:not(.kind){font-size:14px;line-height:1.45}.tags{display:none}.side .kind{display:none}.pj .btn{margin-top:12px}}
-@media(max-height:480px){.shot,.tags{display:none}.side h3{font-size:24px}.side p{font-size:13px;line-height:1.4}.side{width:46%;inset-block:56px 0;justify-content:center;inset-inline-end:auto}}
+@media(max-width:820px) and (max-height:700px){.txt p:not(.kind){font-size:14px;line-height:1.45}}
+[lang=ar] .tags{justify-content:flex-end}
+@media(max-height:480px){.in{padding:64px 20px 10px}.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:none;gap:20px}.txt{order:0}.txt p:not(.kind){font-size:12.5px;line-height:1.35}.txt h3{font-size:22px!important}.kind,.tags,.hint{display:none}.txt .btn{min-height:44px;margin-top:8px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.still .sc,.still .sc:last-of-type{height:auto;margin:0}.still .stage{position:static;height:auto;clip-path:none!important}.still .in{min-height:100svh;height:auto}.still .art{min-height:52svh}.still #dot,.still #ring{display:none}.still .a{background:var(--red)}
 </style>
 </head>
 <body>
-<canvas id="cv" aria-hidden="true"></canvas>
 
 <style>
-.nav{position:fixed;z-index:20;inset:0 0 auto;max-width:1360px;margin:auto;padding:20px 40px;display:flex;align-items:center;gap:26px;pointer-events:none}
+.nav{position:fixed;z-index:90;inset:0 0 auto;display:flex;align-items:center;gap:10px;max-width:1240px;margin:auto;padding:16px 32px;pointer-events:none}
 .nav>*{pointer-events:auto}
-.logo{display:flex;align-items:center;gap:11px;font-weight:700;font-size:20px;letter-spacing:-.03em;text-decoration:none;margin-inline-end:auto;min-height:44px}
-.logo svg{width:44px;height:32px;fill:currentColor}
-.links{display:flex;gap:26px}.links a{font-weight:600;font-size:15px;text-decoration:none;line-height:44px;border-bottom:2px solid transparent}
-.links a:hover,.links a.on{border-color:currentColor}
-.nav button{height:44px;min-width:44px;border:0;background:none;color:inherit;font:600 16px/1 Alexandria,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0}
-.nav button:hover{scale:1.1}
-.nav svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-[data-theme=dark] .lit,:root:not([data-theme=dark]) .off{display:none}
-.end{display:flex;gap:8px}#sb .no{display:block}#sb .yes,#sb[aria-pressed=true] .no{display:none}#sb[aria-pressed=true] .yes{display:block}#mb{display:none}
-@media(max-width:820px){.end{gap:0}.nav button{min-width:42px}.nav{padding:12px 12px 12px 22px;gap:4px}[dir=rtl] .nav{padding:12px 22px 12px 12px}#mb{display:grid}.links{display:none;position:absolute;inset:64px 12px auto;background:var(--btn);color:var(--on);border-radius:16px;padding:10px 24px;flex-direction:column;gap:0}.links.open{display:flex}.links a{line-height:54px;font-size:20px;border:0}}
+.logo{font:900 24px/1 Archivo,sans-serif;letter-spacing:-.04em;text-decoration:none;background:#fff;color:#14182b;border:2px solid var(--K);padding:9px 12px 10px;margin-inline-end:auto;transition:opacity .3s,transform .3s}
+.logo i{color:var(--red);font-style:normal}.logo .s{display:none}
+.top .logo{opacity:0;transform:translateY(-12px);pointer-events:none}
+.links{display:flex;background:#fff;border:2px solid var(--K)}
+.links a{color:#14182b;text-decoration:none;font-weight:600;font-size:15px;padding:0 14px;line-height:40px}
+.links a:hover,.links a.on{background:var(--marker)}
+.nav button{width:44px;height:44px;background:#fff;color:#14182b;border:2px solid var(--K);font:700 16px/1 "IBM Plex Sans Arabic";cursor:pointer;padding:0;display:grid;place-items:center}
+.nav button:hover{background:var(--marker)}
+.nav svg{width:20px;height:20px;fill:currentColor}
+[data-theme=dark] .moon,:root:not([data-theme=dark]) .sun{display:none}
+#mb{display:none}
+@media(max-width:820px){.nav{padding:12px 16px;gap:8px}.logo .w{display:none}.logo .s{display:inline}.logo{min-width:44px;text-align:center}
+ #mb{display:grid}.links{display:none;position:absolute;top:64px;inset-inline:16px;flex-direction:column}.links.open{display:flex}.links a{line-height:52px;font-size:18px}}
 </style>
-<header class="nav">
- <a class="logo" href="#top" data-to="top" aria-label="Dawahik"><bdi dir="ltr" style="display:contents"><svg viewBox="-1860 -980 3930 1960" aria-hidden="true"><path fill-rule="evenodd" d="M-1563 -396L-1574 -404L-1577 -419L-1485 -916L-1480 -927L-1469 -932L-1417 -919L-1306 -879L-1201 -834L-1099 -781L-956 -688L-866 -618L-781 -541L-701 -458L-627 -371L-525 -229L-436 -74L-359 93L-315 210L-278 331L-234 520L-213 652L-199 788L-191 930L-197 944L-211 950L-1790 950L-1804 944L-1810 930L-1810 388L-1808 378L-1799 370L-1790 368L-819 368L-804 366L-787 356L-777 345L-770 327L-772 302L-788 265L-827 188L-871 116L-918 48L-970 -17L-1058 -109L-1121 -165L-1187 -215L-1295 -283L-1413 -341L-1494 -373ZM994 -950L1123 -941L1245 -922L1358 -891L1437 -862L1488 -839L1583 -786L1626 -756L1687 -708L1762 -634L1810 -574L1840 -532L1867 -487L1903 -416L1941 -315L1968 -207L1983 -92L1987 -1L1985 60L1973 177L1949 287L1932 339L1902 413L1865 484L1808 572L1740 652L1662 723L1575 785L1503 826L1400 872L1317 900L1229 922L1167 933L1073 944L1006 949L145 948L137 941L133 930L135 -938L142 -947L153 -950ZM991 583L1053 578L1112 566L1168 547L1221 521L1269 489L1322 443L1362 398L1395 348L1423 295L1451 223L1467 159L1477 93L1481 5L1478 -67L1469 -135L1453 -200L1437 -248L1412 -305L1381 -359L1345 -407L1313 -442L1269 -480L1231 -507L1179 -535L1092 -566L998 -582L663 -582L650 -575L638 -565L629 -549L627 -534L629 548L645 572L672 583Z"/></svg>Dawahik</bdi></a>
+<header class="nav top" id="nav">
+ <a class="logo" href="#top" data-to="top" aria-label="Dawahik"><bdi dir="ltr"><span class="w">Dawahik</span><span class="s">D</span><i>.</i></bdi></a>
  <nav class="links" id="links">
   <a href="#shahin" data-to="shahin"><span data-l="en">Work</span><span data-l="ar">أعمالي</span></a>
+  <a href="#services" data-to="services"><span data-l="en">Services</span><span data-l="ar">خدماتي</span></a>
   <a href="#toolbox" data-to="toolbox"><span data-l="en">Toolbox</span><span data-l="ar">عُدّتي</span></a>
   <a href="#about" data-to="about"><span data-l="en">About</span><span data-l="ar">مَن أنا</span></a>
   <a href="#contact" data-to="contact"><span data-l="en">Contact</span><span data-l="ar">راسلني</span></a>
  </nav>
- <div class="end">
-  <button id="lb" type="button"><span data-l="en" lang="ar">ع</span><span data-l="ar" lang="en">EN</span><span class="sr"><span data-l="en">Read in Arabic</span><span data-l="ar">اقرأ بالإنجليزية</span></span></button>
-  <button id="sb" type="button" aria-pressed="false"><svg class="i no" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5"/></svg><svg class="i yes" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg><span class="sr"><span data-l="en">Sound</span><span data-l="ar">الصوت</span></span></button>
-  <button id="tb" type="button"><svg class="i off" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v3M5 12a7 7 0 0 1 14 0zM10 15.5a2 2 0 0 0 4 0"/></svg><svg class="i lit" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v3M5 12a7 7 0 0 1 14 0zM10 15.5a2 2 0 0 0 4 0M4 17l-1.6 1.6M20 17l1.6 1.6M12 20v2"/></svg><span class="sr"><span data-l="en">Day or night</span><span data-l="ar">نهارٌ أو ليل</span></span></button>
-  <button id="mb" type="button" aria-expanded="false" aria-controls="links"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><span class="sr"><span data-l="en">Menu</span><span data-l="ar">القائمة</span></span></button>
- </div>
+ <button id="lb" type="button"><span data-l="en" lang="ar">ع</span><span data-l="ar" lang="en">EN</span><span class="sr"><span data-l="en">Read in Arabic</span><span data-l="ar">اقرأ بالإنجليزية</span></span></button>
+ <button id="tb" type="button"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4M4 4l3 3M17 17l3 3M4 20l3-3M17 7l3-3" stroke="currentColor" stroke-width="2.4"/></svg><span class="sr"><span data-l="en">Light or dark</span><span data-l="ar">نهارٌ أو ليل</span></span></button>
+ <button id="mb" type="button" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2.6H3zM3 15.4h18V18H3z"/></svg><span class="sr"><span data-l="en">Menu</span><span data-l="ar">القائمة</span></span></button>
 </header>
 
+<style>
+/* the ruler: the red dot also keeps the measure of the page. a finished scene is stamped on its mark */
+#ruler{position:fixed;z-index:85;inset-inline-end:14px;top:84px;bottom:22px;width:34px;background:#fff;border:2px solid var(--K);color:#14182b}
+#ruler u{position:absolute;inset-inline-end:0;width:6px;height:2px;margin-top:-1px;background:currentColor;opacity:.45}#ruler u.l{width:12px;opacity:1}
+#ruler button{position:absolute;inset-inline:0;height:36px;margin-top:-18px;border:0;background:none;color:inherit;padding:0;cursor:pointer;display:grid;place-items:center}
+#ruler svg{width:20px;height:20px;fill:currentColor;scale:0;transition:scale .45s cubic-bezier(.3,1.9,.5,1);background:#fff}#ruler .got svg{scale:1}#ruler button:hover{background:var(--marker)}
+#ruler b{position:absolute;inset-inline-start:-9px;width:14px;height:14px;margin-top:-7px;background:var(--red);border:2px solid var(--K)}
+.in{padding-inline-end:72px!important}
+@media(max-width:820px){#ruler{inset-inline-end:7px;top:76px;bottom:14px;width:24px}#ruler u{width:4px}#ruler u.l{width:8px}#ruler svg{width:15px;height:15px}#ruler b{width:12px;height:12px;margin-top:-6px;inset-inline-start:-8px}.in{padding-inline-end:46px!important}}
+.still #ruler{display:none}.still .in{padding-inline-end:32px!important}
+</style>
+<nav id="ruler" aria-label="Sections"></nav>
 <main>
 <style>
-#top{--h:480}
-#top .side{width:min(43%,560px)}
-#top h1{font-size:clamp(38px,5.1vw,76px);margin-bottom:18px}
-#top .btn{margin-top:22px}
-.hint{margin-top:26px;font-weight:600}
-@media(max-width:820px){#top .side{width:auto}#top h1{margin-bottom:10px}#top .btn{margin-top:14px}.hint{margin-top:14px}}
+#top{--r:0;--len:120}
+#top .in{display:flex;flex-direction:column;justify-content:center;max-width:1500px}
+.wm{position:relative;direction:ltr;font-family:Archivo,sans-serif;font-weight:900;letter-spacing:-.045em;line-height:.8;white-space:nowrap;font-size:min(19.6vw,46svh,310px);width:max-content;margin:0 auto;padding-bottom:.3em}
+.wm b{display:inline-block;font-weight:900;position:relative;will-change:transform}
+.wm .a{position:static;display:inline-block;width:.2em;height:.2em;margin-inline-start:.055em}
+.wm .mk{position:absolute;left:-.05em;bottom:.21em;height:.36em;width:calc(100% - .16em);background:var(--marker);transform:scaleX(0);transform-origin:right}
+[data-theme=dark] #top .mk{background:#4a4fb0}
+#top .hi{margin:0 auto 26px}
+#top .low{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px 56px;max-width:1160px;margin:0 auto;width:100%;align-items:end}
+#top h1{font-size:clamp(30px,4vw,54px)}
+#top .sub{color:var(--soft)}
+#top .act{display:flex;gap:14px;flex-wrap:wrap;margin-top:16px}
+.hint{position:absolute;bottom:20px;inset-inline:0;text-align:center;font-size:28px!important}
+@media(max-width:820px){#top .wm{font-size:min(16.6vw,46svh)}#top .low{grid-template-columns:minmax(0,1fr)}#top h1{font-size:38px}#top .hi{margin-bottom:18px}.hint{bottom:26px}#top .in{padding-bottom:90px}}
 </style>
-<section class="sc" id="top"><div class="st">
- <div class="side">
+<section class="sc" id="top"><div class="stage grid"><div class="in">
+ <p class="hand hi"><span data-l="en">Hello!</span><span data-l="ar">حيّاك الله!</span></p>
+ <div class="wm" id="wm" role="img" aria-label="Dawahik."><span class="mk"></span><b>D</b><b>a</b><b>w</b><b>a</b><b>h</b><b>i</b><b>k</b><i class="a" id="a-hero"></i></div>
+ <div class="low">
   <h1><span data-l="en">I'm Ibrahim. I build websites.</span><span data-l="ar">أنا إبراهيم، أصوغ الفكرةَ موقعًا.</span></h1>
-  <p><span data-l="en">CS student at HTU and developer at <a href="https://3taq.com/" target="_blank" rel="noopener">3taq</a>. I turn ideas into real, working websites.</span><span data-l="ar">طالبُ علمِ الحاسوب في جامعة الحسين التقنية، ومطوّرٌ في <a href="https://3taq.com/" target="_blank" rel="noopener">عتاق</a>. آخذ الفكرةَ خاطرًا، فلا أدَعُها حتى تستويَ موقعًا يُنتفَع به.</span></p>
-  <a class="btn" href="https://wa.me/962791077155" target="_blank" rel="noopener"><span data-l="en">WhatsApp me</span><span data-l="ar">راسلني على واتساب</span></a>
-  <p class="hint"><span data-l="en">Scroll to walk around it</span><span data-l="ar">انزِل وطُفْ بها</span></p>
+  <div><p class="sub"><span data-l="en">CS student at HTU and developer at <a href="https://3taq.com/" target="_blank" rel="noopener">3taq</a>. I turn ideas into real, working websites.</span><span data-l="ar">طالبُ علمِ الحاسوب في جامعة الحسين التقنية، ومطوّرٌ في <a href="https://3taq.com/" target="_blank" rel="noopener">عتاق</a>. آخذ الفكرةَ خاطرًا، فلا أدَعُها حتى تستويَ موقعًا يُنتفَع به.</span></p><p class="act"><a class="btn" style="--b:var(--marker);--sh:var(--ink)" href="https://wa.me/962791077155" target="_blank" rel="noopener"><span data-l="en">WhatsApp me</span><span data-l="ar">راسلني على واتساب</span></a></p></div>
  </div>
- <p class="say a"><span data-l="en">From here, D</span><span data-l="ar">من ها هنا D</span></p>
- <p class="say b"><span data-l="en">From here, <bdi lang="ar">د</bdi></span><span data-l="ar">ومن ثَمَّ د</span></p>
-</div></section>
+ <p class="hand hint" id="hint"><span data-l="en">scroll, and follow the dot</span><span data-l="ar">انزِلْ واقْفُ أثرَ النقطة</span></p>
+</div></div></section>
 
-<style>.pj{--h:620}</style>
-<section class="sc pj" id="shahin"><div class="st">
- <p class="say a"><span data-l="en">A bolt</span><span data-l="ar">برقٌ</span></p>
- <p class="say b"><span data-l="en">and a station</span><span data-l="ar">ومَورِد</span></p>
- <div class="side">
-  <div class="shot"><img src="assets/shahin.webp" alt="Shahin EV Charging, live charger map" width="1200" height="600"></div>
+<style>
+#shahin{--len:160;--g:var(--peri);--t:#14182b}
+#shahin .shot{inset-inline-end:0;top:7%;width:80%}
+#shahin img{filter:brightness(var(--lit,.12)) saturate(var(--lit,.12))}
+.chg{position:absolute;bottom:2%;inset-inline-start:0;height:66%;aspect-ratio:150/300}
+.chg svg{width:100%;height:100%;overflow:visible}
+#a-led{left:50%;top:13.4%;width:16%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%}
+.pct{position:absolute;right:0;bottom:3%;font-size:clamp(52px,8.4vw,124px);line-height:.8;direction:ltr;font-variant-numeric:tabular-nums}
+[dir=rtl] .pct{right:auto;left:0}
+@media(max-width:820px){#shahin .shot{width:86%;top:0}.chg{height:62%}}
+</style>
+<section class="sc" id="shahin"><div class="stage"><div class="in two">
+ <div class="txt">
   <p class="kind"><span data-l="en">EV charging system, Zarqa</span><span data-l="ar">نظامٌ لمحطة شحنٍ في الزرقاء</span></p>
   <h3><span data-l="en">Shahin EV Charging</span><span data-l="ar">شاهين لشحن السيارات</span></h3>
   <p><span data-l="en">A booking system for an EV charging station in Zarqa. Drivers see which chargers are free in real time, book one and pay a deposit. Staff and the manager track every charger live, and there's an Android app too.</span><span data-l="ar">نظامُ حجزٍ لمحطةِ شحنِ السيارات الكهربائية في الزرقاء: يرى السائقُ الشواحنَ الخاليةَ ساعةَ خُلوِّها، فيحجز أحدَها ويقدّم العُربون، ويرقُب المديرُ وعُمّالُه كلَّ شاحنٍ في حينه. وله تطبيقٌ على أندرويد.</span></p>
   <ul class="tags" dir="ltr"><li>Next.js</li><li>TypeScript</li><li>PostgreSQL</li></ul>
   <a class="btn" href="https://shahinev.vercel.app/" target="_blank" rel="noopener"><span data-l="en">Open site ↗</span><span data-l="ar">زُرِ الموقع ↗</span></a>
  </div>
-</div></section>
-<section class="sc pj" id="ivory"><div class="st">
- <p class="say a"><span data-l="en">A tooth</span><span data-l="ar">سِنٌّ</span></p>
- <p class="say b"><span data-l="en">and a booking</span><span data-l="ar">وموعدٌ يُضرَب</span></p>
- <div class="side">
-  <div class="shot"><img src="assets/ivory.webp" alt="IVORY Medical Center home page" width="1200" height="594"></div>
+ <div class="art" id="art1">
+  <div class="shot" id="scr"><img src="assets/shahin.webp" alt="Shahin EV Charging, live charger map" width="1200" height="600"></div>
+  <p class="big pct" id="pct" aria-hidden="true">0%</p>
+  <svg class="lay" id="cab" aria-hidden="true"><path fill="none" stroke="#14182b" stroke-width="13" stroke-linecap="round"/><path fill="none" stroke="#ffe45c" stroke-width="5" stroke-linecap="round"/><g><rect x="-15" y="-6" width="30" height="34" fill="#14182b"/><rect x="-9" y="-16" width="5" height="12" fill="#14182b"/><rect x="4" y="-16" width="5" height="12" fill="#14182b"/></g></svg>
+  <div class="chg"><svg viewBox="0 0 150 300" aria-hidden="true"><rect x="0" y="284" width="150" height="14" fill="#14182b"/><rect x="16" y="4" width="118" height="282" rx="16" fill="#fff" stroke="#14182b" stroke-width="7"/><circle cx="75" cy="40" r="17" fill="#14182b"/><rect x="36" y="76" width="78" height="92" fill="#14182b"/><rect id="bat" x="44" y="160" width="62" height="0" fill="#ffe45c"/><path d="M80 92 58 126h15l-5 28 24-36H76z" fill="#fff"/><path d="M40 196h70M40 212h70M40 228h70" stroke="#14182b" stroke-width="5"/><rect id="port" x="118" y="186" width="26" height="34" rx="5" fill="#14182b"/></svg><i class="a" id="a-led"></i></div>
+ </div>
+</div></div></section>
+
+<style>
+#ivory{--len:160;--g:#14182b;--t:#fff}
+#ivory .shot{inset-inline:7%;top:3%;--sh2:#d6b56d;border-color:#d6b56d}
+#ivory .btn{--sh:#d6b56d}
+#teeth{position:absolute;inset:0}
+#teeth i{position:absolute;border-radius:34% 34% 26% 26%/26% 26% 18% 18%;background:#cdb271;border:3px solid #14182b}
+#teeth i::after{content:"";position:absolute;left:18%;top:12%;width:16%;height:34%;border-radius:9px;background:#fff;opacity:.75}
+@media(max-width:820px){#ivory .shot{inset-inline:9%}}
+</style>
+<section class="sc" id="ivory"><div class="stage"><div class="in two">
+ <div class="txt">
   <p class="kind"><span data-l="en">Dental clinic, Deir Alla</span><span data-l="ar">عيادةُ أسنانٍ في دير علا</span></p>
   <h3><span data-l="en">IVORY Medical Center</span><span data-l="ar">مركز إيفوري الطبي</span></h3>
   <p><span data-l="en">A bilingual landing page for a dental clinic in Deir Alla, with cinematic scroll animations, an appointment request form and booking straight to WhatsApp.</span><span data-l="ar">صفحةٌ لعيادةِ أسنانٍ في دير علا، بلسانين عربيٍّ وإنجليزي، تتحرّك مشاهدُها كلّما نزل القارئ، وفيها أُنموذجٌ لطلب الموعد، وحجزٌ يمضي إلى واتساب من فوره.</span></p>
   <ul class="tags" dir="ltr"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
   <a class="btn" href="https://ivorytest.netlify.app/" target="_blank" rel="noopener"><span data-l="en">Open site ↗</span><span data-l="ar">زُرِ الموقع ↗</span></a>
  </div>
-</div></section>
-<section class="sc pj" id="lost"><div class="st">
- <p class="say a"><span data-l="en">Lost?</span><span data-l="ar">ضالّةٌ؟</span></p>
- <p class="say b"><span data-l="en">Found!</span><span data-l="ar">وُجِدَت!</span></p>
- <div class="side">
-  <div class="shot"><img src="assets/lostfound.webp" alt="HTU Lost and Found home page" width="1200" height="600"></div>
+ <div class="art" id="art2">
+  <div class="shot"><img src="assets/ivory.webp" alt="IVORY Medical Center home page" width="1200" height="594"></div>
+  <div id="teeth" aria-hidden="true"></div>
+  <svg class="lay" id="gum" aria-hidden="true"><path fill="#ff9aa5" stroke="#14182b" stroke-width="3"/></svg>
+ </div>
+</div></div></section>
+
+<style>
+#lost{--len:165;--g:var(--marker);--t:#14182b}
+#map{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#map .it{transform-box:fill-box;transform-origin:50% 100%}
+#lost .shot{right:0;bottom:2%;width:50%}
+.found{position:absolute;transform:translateX(-100%) rotate(-7deg);font-size:clamp(30px,4vw,52px)!important;white-space:nowrap}
+@media(max-width:820px){#lost .shot{width:52%}}
+</style>
+<section class="sc" id="lost"><div class="stage"><div class="in two">
+ <div class="txt">
   <p class="kind"><span data-l="en">University web app</span><span data-l="ar">تطبيقٌ لطلبة الجامعة</span></p>
   <h3><span data-l="en">HTU Lost &amp; Found</span><span data-l="ar">مفقودات HTU</span></h3>
   <p><span data-l="en">A web app where HTU students post things they lost or found on campus, search by building and type, and contact whoever posted. Admins review every post.</span><span data-l="ar">تطبيقُ ويبٍ لطلبة جامعة الحسين التقنية، يَنشُدون فيه ما ضلَّ منهم، ويُعرِّفون ما التقطوه، ويبحثون بالمبنى والصنف، ويخاطبون صاحبَ المنشور. والمشرفُ ينظر في كلِّ منشور.</span></p>
   <ul class="tags" dir="ltr"><li>PHP</li><li>MySQL</li></ul>
   <a class="btn" href="https://htulostfound.alwaysdata.net/" target="_blank" rel="noopener"><span data-l="en">Open site ↗</span><span data-l="ar">زُرِ الموقع ↗</span></a>
  </div>
-</div></section>
+ <div class="art" id="art3">
+  <svg id="map" viewBox="0 0 640 520" aria-hidden="true">
+   <g fill="#fff" stroke="#14182b" stroke-width="4"><path d="M20 30h120v80H20zM230 20h96v110h-96zM20 210h90v120H20zM200 215h110v70H200zM420 200h150v60H420zM30 420h180v70H30zM590 30h40v120h-40z"/></g>
+   <g stroke="#14182b" stroke-width="2.5" opacity=".55" fill="none"><path d="M20 70h120M80 30v80M230 75h96M20 270h90M255 215v70M30 455h180M120 420v70M420 230h150"/></g>
+   <path id="way" d="M40 160C120 130 190 130 185 185S70 350 150 385 270 380 350 330 330 190 380 150 420 60 500 90" fill="none" stroke="#14182b" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round"/>
+   <g fill="#fff" stroke="#14182b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <g class="it" data-at=".2"><g transform="translate(196 128)"><path d="M0 34a32 32 0 0 1 64 0z" fill="#8fa8ff"/><path d="M32 34v28a8 8 0 0 0 16 0" fill="none"/></g></g>
+    <g class="it" data-at=".46"><g transform="translate(118 318)"><rect x="6" y="14" width="26" height="50" rx="7" fill="#8fa8ff"/><path d="M12 2h14v12H12z"/></g></g>
+    <g class="it" data-at=".68"><g transform="translate(352 268)"><path d="M4 40V30a24 24 0 0 1 48 0v10" fill="none"/><rect x="-3" y="34" width="14" height="24" rx="5" fill="#8fa8ff"/><rect x="45" y="34" width="14" height="24" rx="5" fill="#8fa8ff"/></g></g>
+   </g>
+   <circle id="hit" cx="510" cy="118" r="52" fill="none" stroke="#e5383b" stroke-width="6" stroke-linecap="round" pathLength="1" stroke-dasharray="1" transform="rotate(-70 510 118)"/>
+   <g id="keys" fill="none" stroke="#14182b" stroke-width="7" stroke-linecap="round" transform="translate(484 128)"><circle cx="8" cy="8" r="13" fill="#fff"/><path d="M21 8h38M46 8v12M58 8v14"/></g>
+  </svg>
+  <div class="shot"><img src="assets/lostfound.webp" alt="HTU Lost and Found home page" width="1200" height="600"></div>
+  <p class="hand found" id="found" aria-hidden="true"><span data-l="en">Found it!</span><span data-l="ar">وُجِدَت!</span></p>
+ </div>
+</div></div></section>
 
 <style>
-#toolbox{--h:940}
-#toolbox .side{width:min(44%,600px)}
-#toolbox h2{font-size:22px;font-weight:600;letter-spacing:0;margin-bottom:14px}
-#toolbox .tn{font-size:clamp(48px,7.4vw,118px);font-weight:300;line-height:1.1;letter-spacing:-.05em;white-space:nowrap;max-width:100%}
-.gold{margin:2px 0 20px}
-#tl{display:flex;flex-wrap:wrap;gap:0 18px;direction:ltr;margin-inline-start:0}[lang=ar] #tl{justify-content:flex-end}
-#tl button{border:0;border-bottom:2px solid transparent;background:none;color:inherit;font:500 17px/42px Alexandria,sans-serif;padding:0;cursor:pointer}
-#tl button:hover,#tl [aria-current]{border-color:currentColor}#tl [aria-current]{font-weight:800}
-#tl .g{color:var(--gold)}:root{--gold:#5c3a00}:root[data-theme=dark]{--gold:#ffd48a}
-#lb [lang=ar]{font-size:22px;line-height:.9;padding-bottom:9px}
-@media(max-width:820px){#toolbox .side{width:auto}#toolbox .tn{font-size:min(17vw,80px)}.gold{margin-bottom:8px}#tl{gap:0 15px}#tl button{font-size:15px;line-height:38px}}
+#services{--len:140}
+#services .in{display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,3.4svh,34px)}
+#services h2{font-size:clamp(34px,4.6vw,60px)}
+#sv li{display:grid;grid-template-columns:34px minmax(0,5fr) minmax(0,6fr) minmax(0,3fr) max-content;gap:0 20px;align-items:center;border-top:2.5px solid var(--ink);padding:clamp(12px,2.3svh,22px) 0;position:relative}#sv li:last-child{border-bottom:2.5px solid var(--ink)}
+#sv li::before{content:"";position:absolute;inset:0;background:var(--marker);transform:scaleX(var(--on,0));transform-origin:0 50%;transition:transform .35s;z-index:-1}[dir=rtl] #sv li::before{transform-origin:100% 50%}#sv{isolation:isolate}
+#sv .d{width:18px;height:18px;margin-inline-start:8px}#sv h3{font-size:clamp(21px,2.1vw,29px)}#sv p,#sv .tm{font-size:16px;line-height:1.5}#sv strong{font-size:clamp(18px,1.7vw,23px);font-weight:700;padding-inline-end:12px;white-space:nowrap}
+[data-theme=dark] #sv li.on{color:#14182b}
+#services .ft{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
+@media(max-width:820px){#sv li{grid-template-columns:30px minmax(0,1fr) max-content;gap:2px 10px;padding:clamp(9px,1.7svh,15px) 0}#sv h3{font-size:19px;white-space:nowrap}#sv strong{grid-column:3;grid-row:3;font-size:16.5px;padding-inline-end:6px}#sv h3{grid-column:2/4}#sv .d{grid-row:1}#sv p{grid-column:2/4;font-size:14px;padding-inline-end:6px}#sv .tm{grid-column:2;grid-row:3;font-size:14px;font-weight:600}#services .ft p{font-size:14px}}
+@media(max-width:820px) and (max-height:720px){#services h2{font-size:28px}#services .in{gap:12px}#sv li:not(:last-child) p{display:none}#sv li{padding:11px 0}}
+@media(max-height:480px){#services h2{font-size:22px}#sv li{padding:4px 0}#sv p{display:none}}
 </style>
-<section class="sc" id="toolbox"><div class="st"><div class="side">
+<section class="sc" id="services"><div class="stage grid"><div class="in">
+ <h2><span data-l="en">What I make for you</span><span data-l="ar">ماذا أصنعُ لك</span></h2>
+ <ul id="sv">
+  <li><i class="d" aria-hidden="true"></i><h3><span data-l="en">Landing page</span><span data-l="ar">صفحةُ هبوط</span></h3><p><span data-l="en">One page that shows what you offer and sends the visitor to WhatsApp.</span><span data-l="ar">صفحةٌ واحدةٌ تعرض خدمتَك، وتمضي بالزائر إلى واتساب.</span></p><span class="tm"><span data-l="en">3 to 5 days</span><span data-l="ar">من ثلاثة أيامٍ إلى خمسة</span></span><strong><span data-l="en">from 100 JOD</span><span data-l="ar">من 100 دينار</span></strong></li>
+  <li><i class="d" aria-hidden="true"></i><h3><span data-l="en">Business website</span><span data-l="ar">موقعٌ لعملك</span></h3><p><span data-l="en">Four to six pages for a company or a clinic, in Arabic and English.</span><span data-l="ar">أربعُ صفحاتٍ إلى ستٍّ، لشركةٍ أو عيادة، بالعربية والإنجليزية.</span></p><span class="tm"><span data-l="en">7 to 10 days</span><span data-l="ar">من سبعة أيامٍ إلى عشرة</span></span><strong><span data-l="en">from 200 JOD</span><span data-l="ar">من 200 دينار</span></strong></li>
+  <li><i class="d" aria-hidden="true"></i><h3><span data-l="en">Online store</span><span data-l="ar">متجرٌ إلكتروني</span></h3><p><span data-l="en">Products, cart and orders, with a panel you run yourself.</span><span data-l="ar">بضاعتُك معروضة، وسلّةٌ وطلبات، ولوحةٌ تديرها بيدك.</span></p><span class="tm"><span data-l="en">2 to 3 weeks</span><span data-l="ar">من أسبوعين إلى ثلاثة</span></span><strong><span data-l="en">from 300 JOD</span><span data-l="ar">من 300 دينار</span></strong></li>
+  <li><i class="d" aria-hidden="true"></i><h3><span data-l="en">Business system</span><span data-l="ar">نظامٌ يدير عملك</span></h3><p><span data-l="en">Your bookings, sales, stock and staff on one screen, instead of notebooks and paper.</span><span data-l="ar">حجوزاتُك ومبيعاتُك ومخزونُك وعُمّالُك في شاشةٍ واحدة، تُغنيك عن الدفاتر والأوراق.</span></p><span class="tm"><span data-l="en">1 to 2 months</span><span data-l="ar">من شهرٍ إلى شهرين</span></span><strong><span data-l="en">from 500 JOD</span><span data-l="ar">من 500 دينار</span></strong></li>
+ </ul>
+ <div class="ft"><a class="btn" style="--b:var(--marker);--sh:var(--ink)" href="https://wa.me/962791077155" target="_blank" rel="noopener"><span data-l="en">Ask about your project</span><span data-l="ar">سَلْني عن مشروعك</span></a><p><span data-l="en">Starting prices. The rest depends on the work.</span><span data-l="ar">هذا مبدأُ السعر، وما زاد فعلى قَدْر العمل.</span></p></div>
+</div></div></section>
+
+<style>
+#toolbox{--len:150;--g:var(--peri);--t:#14182b;--paper:#fff;--ink:#14182b}
+#toolbox h2{font-size:clamp(30px,4vw,52px)}
+.now{font-size:clamp(58px,13.5vw,200px);direction:ltr;text-align:center;line-height:1;position:absolute;inset-inline:16px;top:23%;white-space:nowrap}
+[dir=ltr] .now{right:64px}[dir=rtl] .now{left:64px}@media(max-width:820px){[dir=ltr] .now{right:42px}[dir=rtl] .now{left:42px}}
+#dom{position:absolute;inset:0;direction:ltr}
+#dom i{position:absolute;background:var(--paper);border:2.5px solid var(--ink);font:700 15px/1 Archivo,sans-serif;color:var(--ink);writing-mode:vertical-rl;display:flex;align-items:center;justify-content:center;white-space:nowrap;will-change:transform}
+#dom s{text-decoration:none;transform:rotate(180deg)}
+#dom u{position:absolute;height:3px;background:var(--ink)}
+</style>
+<section class="sc" id="toolbox"><div class="stage"><div class="in">
  <h2><span data-l="en">My toolbox</span><span data-l="ar">عُدّتي</span></h2>
- <p class="tn" id="tn" dir="ltr">HTML</p>
- <p class="gold"><span data-l="en">Gold is what I use every day.</span><span data-l="ar">ما صيغ من ذهبٍ فهو عُدّةُ كلِّ يوم.</span></p>
- <ul id="tl"></ul>
+ <ul class="sr" id="tl"></ul>
+ <p class="big now" id="now" aria-hidden="true">HTML</p>
+ <div id="dom" aria-hidden="true"></div>
 </div></div></section>
 
 <style>
-#about{--h:460}
-#about h2{font-size:clamp(36px,4.6vw,68px);margin-bottom:14px}
-#about dl{display:grid;gap:8px;margin-top:22px}#about dl div{display:grid;grid-template-columns:7.5em minmax(0,1fr)}#about dd{font-weight:600}
-#contact{--h:240}
-#contact h2{font-size:clamp(38px,5.4vw,80px);margin-bottom:16px}
-#contact .btn{font-size:20px;min-height:60px;padding:0 28px;gap:12px;margin:20px 0;direction:ltr}#contact .btn svg{width:26px;fill:currentColor}
-.soc{display:flex;gap:6px;direction:ltr;margin-inline-start:-12px}[lang=ar] .soc{justify-content:flex-end;margin-inline:0 -12px}
-.soc a{width:48px;height:48px;display:grid;place-items:center;transition:scale .2s}.soc a:hover{scale:1.2}
-.soc svg{width:25px;height:25px;fill:currentColor}.soc .st0{fill:none;stroke:currentColor;stroke-width:2}
-.foot{margin-top:18px;font-size:14px}
+#about{--len:85;--g:var(--inv);--t:var(--inv-ink)}
+#about .in{display:flex;flex-direction:column;justify-content:center;gap:clamp(20px,4svh,48px)}
+.nm{direction:ltr;font-size:min(22.5vw,40svh,310px);line-height:.92;letter-spacing:-.045em;width:max-content;margin:0 auto}
+.nm span{position:relative;display:inline-block}
+.nm .a{width:.2em;height:.17em;left:50%;transform:translateX(-50%);bottom:.765em}
+.nmar{position:relative;width:min(100%,84svh);margin:0 auto}.nmar svg{display:block;width:100%;fill:currentColor}
+.nmar .a{left:calc(2385/2880*100%);width:calc(138/2880*100%);aspect-ratio:1;top:calc((81 + 770)/1060*100%)}
+@media(max-width:820px){.nm{font-size:19.4vw}}
+.ab{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 72px;align-items:start}
+.ab h2{font-size:clamp(28px,3vw,40px);margin-bottom:10px}.ab p{max-width:56ch}
+.ab dl{display:grid;gap:10px}.ab dl div{display:grid;grid-template-columns:7em minmax(0,1fr)}.ab dt{color:var(--inv-soft)}.ab dd{font-weight:600}
+@media(max-width:820px){.ab{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="sc" id="about"><div class="st">
- <p class="say a"><span data-l="en">Code</span><span data-l="ar">رمزٌ</span></p>
- <p class="say b"><span data-l="en">and Ibrahim</span><span data-l="ar">وإبراهيم</span></p>
- <div class="side">
- <h2><span data-l="en">About me</span><span data-l="ar">مَن أنا</span></h2>
- <p><span data-l="en">I'm Ibrahim Al-Dawahik, a Computer Science student at Al Hussein Technical University and a developer at 3taq. I care about the details: clean code, fast pages and designs that feel right.</span><span data-l="ar">أنا إبراهيم الدواهيك، طالبُ علمِ الحاسوب في جامعة الحسين التقنية، ومطوّرٌ في عتاق. أُعنى بالدقائق: شيفرةٌ نقيّة، وصفحاتٌ لا تُبطئ، وتصميمٌ تسكن إليه العين.</span></p>
- <dl><div><dt><span data-l="en">Studying</span><span data-l="ar">أدرس</span></dt><dd><span data-l="en">Computer Science, HTU</span><span data-l="ar">علم الحاسوب، HTU</span></dd></div>
- <div><dt><span data-l="en">Working at</span><span data-l="ar">أعمل في</span></dt><dd><a href="https://3taq.com/" target="_blank" rel="noopener"><span data-l="en">3taq</span><span data-l="ar">عتاق</span></a></dd></div></dl>
+<section class="sc" id="about"><div class="stage"><div class="in">
+ <div class="big nm" data-l="en" role="img" aria-label="Ibrahim">Ibrah<span>ı<i class="a" id="a-en"></i></span>m</div>
+ <div class="nmar" data-l="ar" role="img" aria-label="إبراهيم"><svg viewBox="0 -770 2880 1060"><path fill-rule="nonzero" d="M40 -34Q40 -98 47.0 -142.0Q54 -186 71.5 -218.0Q89 -250 119.0 -273.0Q149 -296 195 -318L395 -413H527L606 -201Q617 -170 633.5 -160.0Q650 -150 683 -150H713V-30L683 0Q617 0 579.0 -20.5Q541 -41 516 -85L510 -84V0H341Q280 0 243.0 -30.5Q206 -61 206 -109Q206 -144 229 -175L225 -180L202 -170Q189 -164 181.0 -155.5Q173 -147 168.5 -131.5Q164 -116 162.0 -92.5Q160 -69 160 -34V304H40ZM282 -191Q282 -171 297.5 -160.5Q313 -150 340 -150H487L437 -282L332 -240Q282 -220 282 -191ZM683 -120 713 -150H743Q823 -150 823 -220V-363H933V-220Q933 -150 1003 -150H1043V-30L1013 0Q933 0 891.5 -32.5Q850 -65 836 -135H830Q816 -65 782.0 -32.5Q748 0 683 0ZM947 215Q921 215 904.5 199.0Q888 183 888 148Q888 113 904.5 97.0Q921 81 947 81H967Q993 81 1009.5 97.0Q1026 113 1026 148Q1026 183 1009.5 199.0Q993 215 967 215ZM789 215Q763 215 746.5 199.0Q730 183 730 148Q730 113 746.5 97.0Q763 81 789 81H809Q835 81 851.5 97.0Q868 113 868 148Q868 183 851.5 199.0Q835 215 809 215ZM1013 -120 1043 -150H1151L1153 -155Q1096 -215 1096 -292Q1096 -334 1109.0 -371.0Q1122 -408 1145.0 -436.5Q1168 -465 1199.5 -483.0Q1231 -501 1268 -504L1298 -566L1457 -490Q1574 -434 1629.0 -352.5Q1684 -271 1684 -156V-136L1594 0H1485Q1431 0 1380.0 -12.5Q1329 -25 1283 -54Q1237 -25 1186.0 -12.5Q1135 0 1081 0H1013ZM1283 -163Q1330 -190 1354.0 -219.5Q1378 -249 1378 -287Q1378 -332 1354.0 -358.5Q1330 -385 1289 -385H1277Q1236 -385 1212.0 -358.5Q1188 -332 1188 -287Q1188 -249 1212.0 -219.5Q1236 -190 1283 -163ZM1467 -332Q1470 -312 1470 -292Q1470 -215 1413 -155L1415 -150H1584V-156Q1584 -216 1556.5 -259.5Q1529 -303 1469 -335ZM1769 -740H1889V0H1769ZM1889 90H1929Q2020 90 2062.5 53.0Q2105 16 2104 -70Q2104 -93 2101.0 -118.5Q2098 -144 2093 -173L2072 -306L2181 -323L2196 -230Q2200 -208 2202.5 -188.0Q2205 -168 2207 -150H2299V-30L2269 0H2207Q2190 111 2119.5 175.5Q2049 240 1930 240H1889ZM2269 -120 2299 -150H2328Q2364 -150 2387.5 -153.0Q2411 -156 2425.5 -163.5Q2440 -171 2445.5 -182.5Q2451 -194 2451 -211Q2451 -226 2448.5 -249.5Q2446 -273 2439 -311L2422 -404L2531 -422L2546 -329Q2551 -302 2554.0 -269.0Q2557 -236 2557 -211Q2557 -102 2503.5 -51.0Q2450 0 2328 0H2269ZM2647 -740H2767V0H2647ZM2600 185H2642L2643 180Q2623 158 2623 127Q2623 85 2653.5 57.5Q2684 30 2732 30Q2761 30 2788.0 42.0Q2815 54 2835 75L2787 142Q2763 118 2732 118Q2715 118 2704.5 126.0Q2694 134 2694 145Q2694 178 2763 178H2837V266H2600Z"/></svg><i class="a" id="a-ar"></i></div>
+ <div class="ab">
+  <div><h2><span data-l="en">About me</span><span data-l="ar">مَن أنا</span></h2>
+  <p><span data-l="en">I'm Ibrahim Al-Dawahik, a Computer Science student at Al Hussein Technical University and a developer at 3taq. I care about the details: clean code, fast pages and designs that feel right.</span><span data-l="ar">أنا إبراهيم الدواهيك، طالبُ علمِ الحاسوب في جامعة الحسين التقنية، ومطوّرٌ في عتاق. أُعنى بالدقائق: شيفرةٌ نقيّة، وصفحاتٌ لا تُبطئ، وتصميمٌ تسكن إليه العين.</span></p></div>
+  <dl><div><dt><span data-l="en">Studying</span><span data-l="ar">أدرس</span></dt><dd><span data-l="en">Computer Science, HTU</span><span data-l="ar">علم الحاسوب، HTU</span></dd></div>
+  <div><dt><span data-l="en">Working at</span><span data-l="ar">أعمل في</span></dt><dd><a href="https://3taq.com/" target="_blank" rel="noopener"><span data-l="en">3taq</span><span data-l="ar">عتاق</span></a></dd></div></dl>
+ </div>
 </div></div></section>
-<section class="sc" id="contact"><div class="st"><div class="side">
- <h2><span data-l="en">Let's build something.</span><span data-l="ar">هَلُمَّ نبنِ شيئًا.</span></h2>
- <p><span data-l="en">Got a project or an idea? Send me a WhatsApp message and let's talk.</span><span data-l="ar">إن حدّثتك نفسُك بمشروعٍ أو فكرة، فاكتب إليَّ على واتساب، ولك منّي الجواب.</span></p>
- <a class="btn" href="https://wa.me/962791077155" target="_blank" rel="noopener" aria-label="WhatsApp +962 79 107 7155"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>+962 79 107 7155</a>
- <div class="soc"><a href="mailto:treek7704@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true" class="st0"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></a>
-          <a href="https://instagram.com/dawahik.dev" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" class="st0"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" class="fill"/></svg></a>
+
+<style>
+#contact{--len:100;--g:var(--marker);--t:#14182b}
+#contact .in{display:flex;flex-direction:column;max-width:1500px}
+#contact .c{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px 56px;align-items:end;max-width:1176px;width:100%;margin:auto}
+#contact h2{font-size:clamp(40px,6.6vw,92px)}
+#contact .btn{--b:#14182b;--c:#fff;--sh:#fff;margin:18px 0 20px;font-size:19px;min-height:58px;direction:ltr}
+.soc{display:flex;gap:10px;direction:ltr}[lang=ar] .soc{justify-content:flex-end}
+.soc a{width:48px;height:48px;display:grid;place-items:center;border:2px solid #14182b;background:#fff}.soc a:hover{background:var(--peri)}
+.soc svg{width:22px;height:22px;fill:#14182b}.soc .st{fill:none;stroke:#14182b;stroke-width:2}
+#wm2{font-size:min(17.4vw,38svh,270px);padding-bottom:.04em;line-height:.8;display:flex;align-items:flex-end}
+#wm2 .wa{width:max(.44em,64px);height:max(.44em,64px);margin-inline-start:.08em;display:grid;place-items:center;background:var(--red);opacity:0}
+#wm2 .wa svg{width:62%;fill:#fff}
+#contact .foot{text-align:center;font-size:14px;margin-top:20px}
+@media(max-width:820px){#contact .c{grid-template-columns:minmax(0,1fr)}#wm2{font-size:14.2vw}}
+</style>
+<section class="sc" id="contact"><div class="stage"><div class="in">
+ <div class="c">
+  <h2><span data-l="en">Let's build something.</span><span data-l="ar">هَلُمَّ نبنِ شيئًا.</span></h2>
+  <div><p><span data-l="en">Got a project or an idea? Send me a WhatsApp message and let's talk.</span><span data-l="ar">إن حدّثتك نفسُك بمشروعٍ أو فكرة، فاكتب إليَّ على واتساب، ولك منّي الجواب.</span></p>
+  <a class="btn" href="https://wa.me/962791077155" target="_blank" rel="noopener">+962 79 107 7155</a>
+  <div class="soc"><a href="mailto:treek7704@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true" class="st"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></a>
+          <a href="https://instagram.com/dawahik.dev" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" class="st"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" class="fill"/></svg></a>
           <a href="https://github.com/ibrahimtalal" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a>
-          <a href="https://www.linkedin.com/in/ibrahim-aldawahik-03a519405/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.3c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V21H9z"/></svg></a></div>
+          <a href="https://www.linkedin.com/in/ibrahim-aldawahik-03a519405/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.3c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V21H9z"/></svg></a></div></div>
+ </div>
+ <div class="wm" id="wm2" role="group" aria-label="Dawahik."><b>D</b><b>a</b><b>w</b><b>a</b><b>h</b><b>i</b><b>k</b><a class="wa" id="a-wa" href="https://wa.me/962791077155" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg></a></div>
  <p class="foot"><span data-l="en">© 2026 Dawahik. Hand-made.</span><span data-l="ar"><bdi dir="ltr">© 2026 Dawahik.</bdi> صُنِع باليد.</span></p>
 </div></div></section>
 </main>
 
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
-<script src="shapes.js?v=1"></script>
-<script src="scene.js?v=1"></script>
-<script src="sound.js?v=1"></script>
-<script src="main.js?v=2"></script>
+<style>
+#ring{position:fixed;inset:0;width:100%;height:100lvh;z-index:70;pointer-events:none}
+#dot{position:fixed;left:0;top:0;width:100px;height:100px;margin:-50px 0 0 -50px;z-index:80;pointer-events:none;background:var(--red);will-change:transform}
+#dot::after{content:"";position:absolute;inset:30%;border-radius:50%;background:#fff;transform:scale(var(--hole,0))}
+</style>
+<svg id="ring" aria-hidden="true"><circle fill="none" stroke="#e5383b" r="0"/></svg>
+<div id="dot" aria-hidden="true"></div>
+<script src="dot.js?v=1"></script>
 </body>
 </html>
