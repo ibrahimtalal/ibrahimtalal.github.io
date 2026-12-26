@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>سباقُ السرعة</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Archivo:wght@900&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html{background:#7be0c2}body{font:500 17px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;color:#14182b;max-width:520px;margin:auto;padding:26px 16px 34px}
+h1{font-size:34px;line-height:1.35;font-weight:700}h1+p{margin:4px 0 18px}
+.r{display:grid;grid-template-columns:1fr 1fr;gap:14px}.r h2{font-size:21px;font-weight:700}.r .c{font:900 40px/1.1 Archivo;direction:ltr;text-align:right}
+.ph{border:5px solid #14182b;border-radius:26px;background:#fff;aspect-ratio:9/17;overflow:hidden;position:relative;margin-top:8px}
+.st{position:absolute;inset:0;padding:10px;display:flex;flex-direction:column;gap:8px}.hd{height:13%;border-radius:10px;color:#fff;font-weight:700;font-size:18px;display:grid;place-items:center}.gd{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8px;min-height:0}.gd div{border-radius:12px;display:grid;place-items:center;overflow:hidden}.gd svg{width:78%}.by{height:12%;border-radius:10px;color:#fff;font-weight:700;display:grid;place-items:center}
+.ld{position:absolute;inset:0;display:grid;place-items:center}.ld i{width:56px;height:56px;border:7px solid #14182b33;border-top-color:#e5383b;border-radius:50%}
+#go{width:100%;height:60px;margin:18px 0 14px;border:0;border-radius:16px;background:#14182b;color:#fff;font:700 19px "IBM Plex Sans Arabic";cursor:pointer}#go:disabled{opacity:.55}:focus-visible{outline:3px solid #e5383b;outline-offset:3px}
+#say{min-height:3.4em;font-weight:700;font-size:19px}footer{font-size:14px;margin-top:20px}footer a{color:inherit;font-weight:700}
+</style></head><body>
+<h1>المتجرُ نفسُه، مرّتين.</h1><p>أيُّهما تنتظر؟</p>
+<div class="r"><div><h2>سريع</h2><div class="c" id="c0">0.0</div><div class="ph" id="p0"></div></div><div><h2>بطيء</h2><div class="c" id="c1">0.0</div><div class="ph" id="p1"></div></div></div>
+<button id="go">ابدأ السباق</button><p id="say" aria-live="polite"></p>
+<footer>محاكاةٌ من صُنع <a href="https://ibrahimtalal.github.io/">Dawahik</a>. أتريد أن أفحص موقعَك مجّانًا؟ <a href="https://wa.me/962791077155?text=%D9%81%D8%AD%D8%B5">اكتب لي: فحص</a></footer>
+<script>/* one small shop, drawn at any moment of its loading: p 0..1 */
+const SK='stroke="#14182b" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"';
+const GOODS=[["#ff8f3d",`<path ${SK} fill="#fff" d="M38 22 60 12Q75 28 90 12L112 22 136 48 116 66 106 56V128H44V56L34 66 14 48Z"/>`],["#ffd83d",`<path ${SK} fill="none" d="M104 52h16q14 0 14 18t-14 20h-16"/><path ${SK} fill="#e5383b" d="M26 34H104V108Q104 126 86 126H44Q26 126 26 108Z"/>`],["#8fa8ff",`<path ${SK} fill="none" d="M52 48V36a23 23 0 0 1 46 0v12"/><path ${SK} fill="#fff" d="M28 46H122L132 128H18Z"/>`],["#ff9dbb",`<path ${SK} fill="#14182b" d="M10 98Q75 74 140 98 146 112 134 114H16Q4 112 10 98Z"/><path ${SK} fill="#e5383b" d="M36 90Q36 32 75 32T114 90Q75 78 36 90Z"/>`]];
+const store=p=>`<div class="st"><div class="hd" style="background:${p>.02?"#14182b":"#dfe3ec"}">${p>.02?"دُكّان":""}</div><div class="gd">${GOODS.map(([c,a],i)=>{const k=Math.max(0,Math.min(1,p*5-i-.4));return `<div style="background:${k>0?c:"#dfe3ec"}"><svg viewBox="0 0 150 140" style="opacity:${k>0?1:0};transform:scale(${(.6+.4*k).toFixed(3)})">${a}</svg></div>`}).join("")}</div><div class="by" style="background:${p>=1?"#e5383b":"#dfe3ec"}">${p>=1?"اشترِ":""}</div></div>`;
+</script><script>
+const $=s=>document.querySelector(s),END=[.8,7],S=["",""];
+function draw(t){END.forEach((e,i)=>{const p=Math.max(0,Math.min(1,(t-e+.35)/.35)),h=p>0?store(p):store(0)+`<div class="ld"><i style="transform:rotate(${Math.round(t*300)}deg)"></i></div>`;if(h!==S[i])$("#p"+i).innerHTML=S[i]=h;$("#c"+i).textContent=Math.min(t,e).toFixed(1)})}
+$("#go").onclick=()=>{$("#go").disabled=true;$("#say").textContent="";const t0=performance.now();(function g(){const t=(performance.now()-t0)/1000;draw(t);if(t>1&&t<END[1])$("#say").textContent="السريعُ باع، والبطيءُ ما زال يحمّل.";if(t<END[1])requestAnimationFrame(g);else{$("#say").textContent="وصل البطيءُ أخيرًا. أكنتَ ستنتظره؟";$("#go").textContent="أعِد السباق";$("#go").disabled=false}})()};
+draw(0);
+</script></body></html>
