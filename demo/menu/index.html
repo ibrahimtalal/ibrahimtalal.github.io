@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>جمرة، قائمةُ الطعام</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html{background:#1d1410}body{font:400 15px/1.6 Alexandria,Tahoma,sans-serif;color:#fff3df;max-width:460px;margin:auto;min-height:100vh;position:relative;overflow-x:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+header{padding:26px 20px 14px}h1{font-size:46px;font-weight:800;line-height:1.1;color:#ff6a2b}header p{color:#e9cfae}
+.cat{display:flex;gap:8px;padding:4px 20px 16px}.it[hidden]{display:none}.cat button{background:#33231b;border-radius:99px;padding:8px 15px;font-weight:600}.cat .on{background:#ff6a2b;color:#1d1410}
+#list{padding:0 14px 130px;display:grid;gap:12px}.it{display:grid;grid-template-columns:112px 1fr;gap:12px;align-items:center;background:#2b1d16;border-radius:20px;padding:10px;text-align:start;width:100%;position:relative}
+.it .pic{background:#ff6a2b;border-radius:14px;height:112px;display:grid;place-items:center}.it:nth-child(2n) .pic{background:#ffc62e}.it:nth-child(3n) .pic{background:#f2e3c6}.pic svg{height:98px;display:block}
+.it b{font-size:18px;font-weight:600;display:block;line-height:1.4}.it small{color:#d9bd9b;font-size:13px;display:block;line-height:1.5}.it .pr{font-weight:800;font-size:17px;color:#ffc62e}
+.add{position:absolute;inset-inline-end:12px;bottom:12px;width:36px;height:36px;border-radius:50%;background:#fff3df;color:#1d1410;font:600 24px/36px Alexandria;text-align:center}
+#bar{position:fixed;inset:auto 0 0;max-width:460px;margin:auto;padding:12px 14px 16px;background:linear-gradient(#1d141000,#1d1410 30%)}#go{display:flex;justify-content:space-between;align-items:center;width:100%;height:58px;border-radius:18px;background:#ffc62e;color:#1d1410;font-weight:800;font-size:17px;padding:0 20px;text-decoration:none}#go i{font-style:normal;background:#1d1410;color:#ffc62e;border-radius:99px;min-width:30px;height:30px;line-height:30px;text-align:center;display:inline-block;margin-inline-end:10px}
+#shade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none}#sheet{position:fixed;inset:auto 0 0;max-width:460px;margin:auto;height:84%;max-height:660px;background:#ff6a2b;color:#1d1410;border-radius:30px 30px 0 0;padding:20px 22px;transform:translateY(105%);display:flex;flex-direction:column}
+#big{flex:1;display:grid;place-items:center;min-height:0}#big svg{height:100%;max-height:330px;max-width:100%;overflow:visible}#sheet h2{font-size:32px;font-weight:800;line-height:1.3}#sheet p{font-size:16px;margin:2px 0 14px}#sheet .r{display:flex;gap:12px;align-items:center}#addb{flex:1;height:58px;border-radius:18px;background:#1d1410;color:#fff3df;font-weight:600;font-size:17px}#sheet .r b{font-size:26px;font-weight:800;min-width:92px}
+footer{text-align:center;font-size:12.5px;color:#d9bd9b;padding:0 0 118px}footer a{color:#ffc62e}
+</style></head><body>
+<header><h1>جمرة</h1><p>لحمٌ على الجمر، من الظهر إلى منتصف الليل</p></header>
+<div class="cat"><button class="on" data-c="">الكلّ</button><button data-c="b">البرجر</button><button data-c="s">المقبّلات</button><button data-c="d">الشراب</button></div>
+<div id="list"></div>
+<footer>نموذجٌ من صُنع <a href="https://ibrahimtalal.github.io/">Dawahik</a>، وليس مطعمًا حقيقيًّا.</footer>
+<div id="bar"><a id="go" target="_blank" rel="noopener"><span><i id="n">0</i>اطلب عبر واتساب</span><span id="sum">0.00 د.أ</span></a></div>
+<div id="shade"></div><div id="sheet"><div id="big"></div><h2 id="sn"></h2><p id="sd"></p><div class="r"><b id="sp"></b><button id="addb">أضِف إلى الطلب</button></div></div>
+<script>/* flat drawings: a burger in layers, and what goes with it. e = 1: the layers are apart, 0: stacked */
+const K='stroke="#1d1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
+const LAY={
+ bottom:`<path ${K} fill="#e39a4a" d="M20 0H180V14Q180 34 158 34H42Q20 34 20 14Z"/>`,
+ patty:`<rect ${K} fill="#6b3a22" x="14" y="0" width="172" height="26" rx="13"/><path d="M40 10h14M78 16h16M120 9h14M152 16h10" stroke="#8c5233" stroke-width="5" stroke-linecap="round"/>`,
+ chicken:`<path ${K} fill="#f0b455" d="M14 14Q14 0 30 2L48-3 70 2 96-4 120 2 146-3 168 2Q186 0 186 14T168 28H32Q14 28 14 14Z"/>`,
+ mush:`<rect ${K} fill="#6b3a22" x="14" y="8" width="172" height="20" rx="10"/><g ${K} fill="#e8d6bb"><path d="M34 8a17 14 0 0 1 34 0ZM82 8a17 14 0 0 1 34 0ZM130 8a17 14 0 0 1 34 0Z"/></g>`,
+ cheese:`<path ${K} fill="#ffc62e" d="M18 0H182V8L160 24 138 8H80L58 28 36 8H18Z"/>`,
+ tomato:`<rect ${K} fill="#e5402f" x="24" y="0" width="152" height="14" rx="7"/>`,
+ lettuce:`<path ${K} fill="#7cc04b" d="M12 6Q12 0 20 0H180Q188 0 188 6 188 18 176 16 168 24 156 16 146 26 134 16 122 26 110 16 100 26 88 16 76 26 64 16 54 26 42 16 32 24 24 16 12 18 12 6Z"/>`,
+ top:`<path ${K} fill="#e39a4a" d="M18 62Q18 0 100 0T182 62Q182 70 172 70H28Q18 70 18 62Z"/><g stroke="#fff3df" stroke-width="6" stroke-linecap="round"><path d="M64 28l8-5M98 18l9 0M134 27l7 5M82 42l8-3M116 40l8 3"/></g>`};
+const STACK={ember:[["bottom",178],["lettuce",162],["patty",142],["cheese",134],["tomato",122],["top",56]],chick:[["bottom",178],["lettuce",162],["chicken",138],["tomato",126],["top",60]],mush:[["bottom",178],["patty",154],["cheese",146],["mush",122],["top",56]]};
+function burger(kind,t=9){const S=STACK[kind],n=S.length;return `<svg viewBox="0 0 200 220">${S.map(([l,y],i)=>{const k=Math.max(0,Math.min(1,t-i)),d=k>=1?0:1-k*k;return k>0?`<g transform="translate(0 ${(y-d*190).toFixed(1)})">${LAY[l]}</g>`:""}).join("")}</svg>`}
+const ART={
+ fries:`<svg viewBox="0 0 200 220"><g ${K} fill="#ffc62e"><path d="M52 110 44 30 62 27 72 110ZM76 110 74 14H92L94 110ZM98 110 104 26 122 28 116 110ZM120 110 134 38 152 43 138 110Z"/></g><path ${K} fill="#e5402f" d="M34 92Q100 122 166 92L150 204H50Z"/></svg>`,
+ rings:`<svg viewBox="0 0 200 220"><g fill="none" stroke="#1d1410" stroke-width="37"><circle cx="70" cy="142" r="38"/><circle cx="134" cy="150" r="34"/><circle cx="104" cy="84" r="36"/></g><g fill="none" stroke="#f0b455" stroke-width="27"><circle cx="70" cy="142" r="38"/><circle cx="134" cy="150" r="34"/><circle cx="104" cy="84" r="36"/></g></svg>`,
+ lemon:`<svg viewBox="0 0 200 220"><path ${K} fill="none" d="M118 60 136 6 158 10"/><path ${K} fill="#fff3df" d="M52 50H148L136 208H64Z"/><path fill="#d6e85c" d="M58 84H142L134 203H67Z"/><g ${K} fill="#7cc04b"><path d="M82 62Q66 34 90 26 108 40 96 64ZM104 60Q112 32 132 40 134 58 116 66Z"/></g><circle ${K} cx="100" cy="146" r="24" fill="#fff07a"/><path ${K} d="M100 124v44M79 146h42"/></svg>`};
+</script><script>
+const D=[["ember","برجرُ الجمر","لحمٌ مشويّ، وجبنٌ ذائب، وبندورةٌ وخسّ",3.5],["fries","بطاطا مقرمشة","مقليّةٌ ساعةَ طلبها",1.25],["chick","برجرُ الدجاج","صدرٌ مقرمش، وخسٌّ وبندورة",3],["lemon","ليمونٌ ونعناع","يُعصَر أمامك",1.25],["mush","برجرُ الفطر","لحمٌ وفطرٌ وجبن",3.75],["rings","حلقاتُ البصل","ذهبيّةٌ من الخارج، طريّةٌ من الداخل",1.5]];
+const $=s=>document.querySelector(s),art=(k,t)=>STACK[k]?burger(k,t):ART[k],f=v=>v.toFixed(2)+" د.أ";
+$("#list").innerHTML=D.map(([k,n,d,p],i)=>`<div class="it" role="button" tabindex="0" data-i="${i}" data-k="${STACK[k]?"b":k==="lemon"?"d":"s"}"><span class="pic">${art(k)}</span><span><b>${n}</b><small>${d}</small><span class="pr">${f(p)}</span></span><button class="add" data-add="${i}" aria-label="أضِف ${n}">+</button></div>`).join("");
+let cart={},cur=0,last="";
+/* the whole screen is a function of these few numbers, so it can be played by hand or filmed */
+const UI={sheet:0,lay:9,pop:0};
+function render(s=UI){const e=s.sheet;$("#sheet").style.transform=`translateY(${(1-e)*105}%)`;$("#shade").style.opacity=e*.6;$("#shade").style.pointerEvents=e>.5?"auto":"none";const k=cur+"/"+s.lay.toFixed(2);if(k!==last){last=k;const[a,n,d,p]=D[cur];$("#big").innerHTML=art(a,s.lay);$("#sn").textContent=n;$("#sd").textContent=d;$("#sp").textContent=f(p)}$("#n").style.transform=`scale(${1+s.pop*.5})`;$("#n").style.display="inline-block"}
+function total(){let n=0,t=0,l=[];for(const i in cart){n+=cart[i];t+=cart[i]*D[i][3];l.push(cart[i]+" × "+D[i][1])}$("#n").textContent=n;$("#sum").textContent=f(t);$("#go").href="https://wa.me/962791077155?text="+encodeURIComponent("طلبٌ من نموذج جمرة:\n"+l.join("\n")+"\nالمجموع: "+f(t))}
+const add=i=>{cart[i]=(cart[i]||0)+1;total()},open_=i=>{cur=i;last=""};
+const tw=(k,to,ms)=>{const a=UI[k],t0=performance.now();(function g(){const t=Math.min(1,(performance.now()-t0)/ms);UI[k]=a+(to-a)*(k==="lay"?t:1-(1-t)**3);render();if(t<1)requestAnimationFrame(g)})()};
+document.querySelector(".cat").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll(".cat button").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".it").forEach(x=>x.hidden=!!b.dataset.c&&x.dataset.k!==b.dataset.c)};
+document.addEventListener("click",e=>{const a=e.target.closest("[data-add]"),i=e.target.closest(".it");if(a){add(+a.dataset.add);UI.pop=1;tw("pop",0,350)}else if(i){open_(+i.dataset.i);UI.lay=0;tw("sheet",1,380);setTimeout(()=>tw("lay",7,1300),260)}else if(e.target.id==="addb"){add(cur);tw("sheet",0,300);UI.pop=1;tw("pop",0,500)}else if(e.target.id==="shade")tw("sheet",0,300)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")tw("sheet",0,250);if(e.key==="Enter"&&e.target.matches(".it"))e.target.click()});
+total();render();
+</script></body></html>
