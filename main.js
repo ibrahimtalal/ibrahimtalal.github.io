@@ -104,13 +104,18 @@ setTool(0);
 const LK=[-1,0,0,0,1,2,3],links=$$("#links a");let last=-1;
 
 /* ---------- loop, with resolution that adapts to the device ---------- */
-let slow=0,fast=0,prev=0;
+/* average the frame time over short windows: too slow lowers the resolution, plenty of room raises it again.
+   a level that proved too heavy is remembered for a while, so it does not bounce */
+let sum=0,cnt=0,cap=1,capAt=0;
+const tune=(t,dt)=>{if(dt>120||t<5||!visible){sum=cnt=0;return}sum+=dt;if(++cnt<40)return;const avg=sum/cnt;sum=cnt=0;
+  if(t-capAt>25)cap=1;
+  if(avg>21&&S.q>.42){cap=S.q*.94;capAt=t;S.q=Math.max(.42,S.q*(avg>32?.75:.87));size()}
+  else if(avg<17.6&&S.q<cap-.01){S.q=Math.min(cap,S.q*1.1);size()}};
 gsap.ticker.lagSmoothing(0);
 gsap.ticker.add((t,dt)=>{lenis?.raf(t*1000);const w=where(scrollY),i=w.m>.5?w.i+1:w.i;
   if(i!==last){if(last>=0)Sound.note(i*2,.09);if(i===6&&last>=0)sweep();last=i;links.forEach((a,k)=>a.classList.toggle("on",LK[i]===k));}
   if(w.i===4&&w.m===0){const u=tool(w.p),n=u.k>.5?u.n+1:u.n;if(n!==nowTool){setTool(n);Sound.note(n)}}
-  frame(t);
-  if(t>7&&visible){dt>26?slow++:dt<15?fast++:0;if(slow>24&&S.q>.45){S.q*=.84;slow=fast=0;size()}else if(t-prev>2){prev=t;slow=0}}});
+  tune(t,dt);frame(t)});
 document.addEventListener("visibilitychange",()=>{visible=!document.hidden;Sound.sleep(!visible)});
 const sweep=()=>{if(!still)gsap.fromTo(S,{glint:-1.9},{glint:2.1,duration:1.5,ease:"power1.inOut",overwrite:"auto"})};
 
